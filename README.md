@@ -10,7 +10,7 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 
 | Firmware | File | Built from |
 |---|---|---|
-| PX4 | `px4/agam-robotics_megh7_default.px4` | [agam-robotics/PX4-Autopilot@`08c33cae57`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
+| PX4 | `px4/agam-robotics_megh7_default.px4` | [agam-robotics/PX4-Autopilot@`7992dbd65a`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
 | PX4 bootloader | `px4/agam-robotics_megh7_bootloader_0x08000000.bin` | same |
 | ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`e0d7fe6c0d`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
