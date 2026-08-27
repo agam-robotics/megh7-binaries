@@ -11,20 +11,47 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 | Firmware | File | Built from |
 |---|---|---|
 | PX4 | `px4/agam-robotics_megh7_default.px4` | [agam-robotics/PX4-Autopilot@`08c33cae57`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
-| PX4 bootloader | `px4/agam-robotics_megh7_bootloader.bin` | same |
-| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter.bin` | [agam-robotics/ardupilot@`e0d7fe6c0d`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
-| ArduPilot bootloader | `ardupilot/Agam_MegH7_bl.bin` | same |
-| Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` | config [agam-robotics/config@`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
-| INAV | `inav/inav_9.1.0_AGAM_MEGH7.hex` | [agam-robotics/inav@`1c974bfd7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
+| PX4 bootloader | `px4/agam-robotics_megh7_bootloader_0x08000000.bin` | same |
+| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`e0d7fe6c0d`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
+| ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
+| Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
+| INAV | `inav/inav_9.1.0_AGAM_MEGH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`1c974bfd7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
+
+### Raw binaries and flash addresses
+
+Every raw `.bin` is suffixed with the address it must be flashed at. Nothing
+in the name is guesswork — it is the load address the image was linked for,
+and flashing at any other offset will not boot.
+
+| Address | What lives there |
+|---|---|
+| `0x08000000` | start of flash — bootloaders, and the Betaflight/INAV images, which have no separate bootloader |
+| `0x08020000` | 128 KB into flash — the ArduPilot application, which sits above its bootloader |
+
+The `.bin` files were produced from the `.hex` with:
+
+```sh
+arm-none-eabi-objcopy -I ihex -O binary --gap-fill 0xFF in.hex out.bin
+```
+
+`--gap-fill 0xFF` matters: the images have a gap where the config region sits,
+and 0xFF leaves it in the erased state rather than writing zeros over it.
+
+`.apj` and `.px4` are bootloader upload containers, not raw flash images, so
+they carry no address.
 
 ## Flashing
 
 - **PX4** — flash the bootloader first with STM32CubeProgrammer or another DFU
   utility, then load the `.px4` from QGroundControl.
-- **ArduPilot** — flash `Agam_MegH7_bl.bin` over DFU, then load the `.apj`
-  from a ground station. The bootloader also listens on the `T4`/`R4` pads.
-- **Betaflight** — load the `.hex` from the Betaflight Configurator.
-- **INAV** — load the `.hex` from the INAV Configurator.
+- **ArduPilot** — flash `Agam_MegH7_bl_0x08000000.bin` over DFU, then load the
+  `.apj` from a ground station. The bootloader also listens on the `T4`/`R4`
+  pads. `arducopter_0x08020000.bin` is only for flashing the application
+  directly, bypassing the bootloader.
+- **Betaflight** — load the `.hex` from the Betaflight Configurator, or flash
+  the `.bin` at `0x08000000` over DFU.
+- **INAV** — load the `.hex` from the INAV Configurator, or flash the `.bin` at
+  `0x08000000` over DFU.
 
 PX4 and ArduPilot share board ID **1940**, so their bootloaders will only
 accept firmware built for this board.
