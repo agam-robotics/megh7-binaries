@@ -14,6 +14,7 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 | PX4 bootloader | `px4/agam-robotics_megh7_bootloader_0x08000000.bin` | same |
 | ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`e0d7fe6c0d`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
+| ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
 | Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
 | INAV | `inav/inav_9.1.0_AGAM_MEGH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`1c974bfd7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
 
@@ -26,7 +27,12 @@ and flashing at any other offset will not boot.
 | Address | What lives there |
 |---|---|
 | `0x08000000` | start of flash — bootloaders, and the Betaflight/INAV images, which have no separate bootloader |
-| `0x08020000` | 128 KB into flash — the ArduPilot application, which sits above its bootloader |
+| `0x08020000` | 128 KB into flash — the ArduPilot application on its own, which sits above its bootloader |
+
+`arducopter_with_bl_0x08000000.bin` is the combined image: bootloader at
+`0x08000000`, `0xFF` padding, then the application at `0x08020000`. Flash it
+in one shot at `0x08000000` on a blank board instead of flashing the
+bootloader and application separately.
 
 The `.bin` files were produced from the `.hex` with:
 
@@ -46,8 +52,10 @@ they carry no address.
   utility, then load the `.px4` from QGroundControl.
 - **ArduPilot** — flash `Agam_MegH7_bl_0x08000000.bin` over DFU, then load the
   `.apj` from a ground station. The bootloader also listens on the `T4`/`R4`
-  pads. `arducopter_0x08020000.bin` is only for flashing the application
-  directly, bypassing the bootloader.
+  pads. To bring up a blank board in one step, flash
+  `arducopter_with_bl_0x08000000.bin` at `0x08000000` instead.
+  `arducopter_0x08020000.bin` is the application on its own, for flashing over
+  an already-present bootloader.
 - **Betaflight** — load the `.hex` from the Betaflight Configurator, or flash
   the `.bin` at `0x08000000` over DFU.
 - **INAV** — load the `.hex` from the INAV Configurator, or flash the `.bin` at
