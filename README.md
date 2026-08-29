@@ -16,7 +16,7 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
 | ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
 | Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
-| INAV | `inav/inav_9.1.0_AGAM_MEGH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`1c974bfd7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
+| INAV | `inav/inav_9.1.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`b9ec8a8d7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
 
 ### Raw binaries and flash addresses
 
