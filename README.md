@@ -12,10 +12,10 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 |---|---|---|
 | PX4 | `px4/agam-robotics_megh7_default.px4` | [agam-robotics/PX4-Autopilot@`00cfc2bb46`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
 | PX4 bootloader | `px4/agam-robotics_megh7_bootloader_0x08000000.bin` | same |
-| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`e0d7fe6c0d`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
+| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`260bf5d061`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
 | ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
-| Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
+| Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config `1b772d2` (**local only, not pushed** — sits on `add-agam-megh7` above [`1500efa`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight)), betaflight@`68cebfb89` |
 | INAV | `inav/inav_9.1.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`b9ec8a8d7`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
 
 ### Raw binaries and flash addresses
