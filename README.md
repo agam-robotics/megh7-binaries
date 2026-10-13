@@ -10,7 +10,7 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 
 | Firmware | File | Built from |
 |---|---|---|
-| PX4 | `px4/agam_megh7_default.px4` | [agam-robotics/PX4-Autopilot@`b7c4f2293f`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
+| PX4 | `px4/agam_megh7_default.px4`, `px4/agam_megh7_default_0x08020000.bin` | [agam-robotics/PX4-Autopilot@`353727a0bf`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
 | PX4 bootloader | `px4/agam_megh7_bootloader_0x08000000.bin` | same |
 | ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`3ba20c9f7b`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
@@ -27,7 +27,7 @@ and flashing at any other offset will not boot.
 | Address | What lives there |
 |---|---|
 | `0x08000000` | start of flash — bootloaders, and the Betaflight/INAV images, which have no separate bootloader |
-| `0x08020000` | 128 KB into flash — the ArduPilot application on its own, which sits above its bootloader |
+| `0x08020000` | 128 KB into flash — the ArduPilot and PX4 applications, each on its own above its bootloader |
 
 `arducopter_with_bl_0x08000000.bin` is the combined image: bootloader at
 `0x08000000`, `0xFF` padding, then the application at `0x08020000`. Flash it
