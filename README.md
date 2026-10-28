@@ -10,13 +10,16 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 
 | Firmware | File | Built from |
 |---|---|---|
-| PX4 | `px4/agam_megh7_default.px4`, `px4/agam_megh7_default_0x08020000.bin` | [agam-robotics/PX4-Autopilot@`5d744b9fd2`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
+| PX4 | `px4/agam_megh7_default.px4`, `px4/agam_megh7_default_0x08020000.bin` | [agam-robotics/PX4-Autopilot@`aca912cd55`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
 | PX4 bootloader | `px4/agam_megh7_bootloader_0x08000000.bin` | same |
 | ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`3ba20c9f7b`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
 | ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
 | Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`b9184a3`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
 | INAV | `inav/inav_9.1.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`b32af90bf`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
+
+> [!NOTE]
+> The PX4 build does not drive the WS2812 LED strip. The fix is not yet upstream.
 
 ### Raw binaries and flash addresses
 
