@@ -12,7 +12,7 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 |---|---|---|
 | PX4 | `px4/agam_megh7_default.px4`, `px4/agam_megh7_default_0x08020000.bin` | [agam-robotics/PX4-Autopilot@`aca912cd55`](https://github.com/agam-robotics/PX4-Autopilot/tree/prod-megh7-px4) |
 | PX4 bootloader | `px4/agam_megh7_bootloader_0x08000000.bin` | same |
-| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`3ba20c9f7b`](https://github.com/agam-robotics/ardupilot/tree/prod-megh7-ardupilot) |
+| ArduPilot | `ardupilot/arducopter.apj`, `ardupilot/arducopter_0x08020000.bin` | [agam-robotics/ardupilot@`e464752d71`](https://github.com/agam-robotics/ardupilot/tree/pr-megh7-fixes) |
 | ArduPilot bootloader | `ardupilot/Agam_MegH7_bl_0x08000000.bin` | same |
 | ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
 | Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`b9184a3`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
@@ -20,6 +20,8 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 
 > [!NOTE]
 > The PX4 build does not drive the WS2812 LED strip. The fix is not yet upstream.
+> The ArduPilot build has bi-directional DShot off and M1/M2 on TIM8; RPM comes
+> from ESC telemetry on SERIAL7.
 
 ### Raw binaries and flash addresses
 
@@ -69,9 +71,9 @@ accept firmware built for this board.
 
 ## Source branches
 
-Each firmware is built from a `prod-megh7-*` branch:
-
 - PX4: `agam-robotics/PX4-Autopilot` → `prod-megh7-px4`
-- ArduPilot: `agam-robotics/ardupilot` → `prod-megh7-ardupilot`
+- ArduPilot: `agam-robotics/ardupilot` → `pr-megh7-fixes`, the branch raised
+  upstream, which carries the WS2812 DMA and SPI4 pull-up fixes that
+  `prod-megh7-ardupilot` does not
 - Betaflight config: `agam-robotics/config` → `prod-megh7-betaflight`
 - INAV: `agam-robotics/inav` → `prod-megh7-inav`
