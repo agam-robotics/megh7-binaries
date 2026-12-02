@@ -3,8 +3,9 @@
 Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 
 > [!WARNING]
-> These builds have **not been tested on hardware**. They are produced from
-> branches that are still under review and have not been merged upstream.
+> These builds are produced from branches that are still under review and have
+> not been merged upstream. The PX4 build has been flown on a MegH7 v1.2. The
+> others have **not been tested on hardware**.
 
 ## Contents
 
@@ -19,7 +20,8 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 | INAV | `inav/inav_9.1.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`39800f570`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
 
 > [!NOTE]
-> The PX4 build does not drive the WS2812 LED strip. The fix is not yet upstream.
+> The PX4 build drives only the first LED of a WS2812 strip on `B/LD`, as the
+> status LED.
 
 ### Raw binaries and flash addresses
 
