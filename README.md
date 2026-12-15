@@ -7,6 +7,11 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 > not been merged upstream. The PX4 and ArduPilot builds have been tested on a
 > MegH7 v1.2. Betaflight and INAV have **not been tested on hardware**.
 
+## Documentation
+
+- PX4: [Agam MegH7 — PX4 Guide](https://docs.px4.io/main/en/flight_controller/agam_megh7)
+- ArduPilot: [Agam_MegH7 hwdef README](https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/Agam_MegH7/README.md)
+
 ## Contents
 
 | Firmware | File | Built from |
