@@ -23,10 +23,17 @@ Built firmware for the **Agam MegH7 v1.2** flight controller (STM32H743).
 | ArduPilot bootloader + app | `ardupilot/arducopter_with_bl.hex` and `..._with_bl_0x08000000.bin` | same |
 | Betaflight | `betaflight/betaflight_2026.12.0-alpha_STM32H743_AGAM_MEGH7.hex` and `..._0x08000000.bin` | config [agam-robotics/config@`cd7d0ca`](https://github.com/agam-robotics/config/tree/prod-megh7-betaflight), betaflight@`68cebfb89` |
 | INAV | `inav/inav_9.1.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`39800f570`](https://github.com/agam-robotics/inav/tree/prod-megh7-inav) |
+| INAV (**experimental**) | `inav/experimental/inav_10.0.0_AGAM_MegH7.hex` and `..._0x08000000.bin` | [agam-robotics/inav@`e9d228680`](https://github.com/agam-robotics/inav/tree/fix/dshot-dmar-dma-ram) |
 
 > [!NOTE]
 > The PX4 build drives only the first LED of a WS2812 strip on `B/LD`, as the
 > status LED.
+
+> [!CAUTION]
+> The experimental INAV build is **not tested on hardware**. Bench test with
+> props off. It moves the DShot burst buffer to `DMA_RAM`, so DMA no longer
+> sends stale motor frames, and adds DroneCAN. The 9.1.0 build does not have
+> the DShot fix.
 
 ### Raw binaries and flash addresses
 
@@ -82,3 +89,4 @@ Each firmware is built from a `prod-megh7-*` branch:
 - ArduPilot: `agam-robotics/ardupilot` → `prod-megh7-ardupilot`
 - Betaflight config: `agam-robotics/config` → `prod-megh7-betaflight`
 - INAV: `agam-robotics/inav` → `prod-megh7-inav`
+- INAV experimental: `agam-robotics/inav` → `fix/dshot-dmar-dma-ram`
